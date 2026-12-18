@@ -6,17 +6,14 @@ on:
         type: string
       commiter-name:
         required: false
-        default: "jellyfin-bot"
+        default: "github-actions[bot]"
         description: "This param overwrites the version bump committing git user.name"
         type: string
       commiter-email:
         required: false
-        default: "team@jellyfin.org"
+        default: "41898282+github-actions[bot]@users.noreply.github.com "
         description: "This param overwrites the version bump committing git user.email"
         type: string
-    secrets:
-      token:
-        required: true
 
 jobs:
   update_release_draft:
@@ -29,9 +26,9 @@ jobs:
         uses: release-drafter/release-drafter@34d80673e067bdc0c24568d3af899c216adcfaa9 # v7.7.0
         id: draft
         with:
-          token: ${{ secrets.token }}
+          token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Set-up Environment
+      - name: Setup Environment
         env:
           TAG: ${{ steps.draft.outputs.tag_name }}
           BODY: ${{ steps.draft.outputs.body }}
@@ -80,7 +77,7 @@ jobs:
         if: ${{ env.HAS_CHANGES == 'true' }}
         uses: k3rnels-actions/pr-update@7d7d8852095b87e6fa255ced7433f1d79737e0b1 # v2.1.0
         with:
-          token: ${{ secrets.token }}
+          token: ${{ secrets.GITHUB_TOKEN }}
           pr_title: Prepare for release ${{ steps.draft.outputs.tag_name }}
           pr_source: prepare-${{ env.VERSION }}
           pr_labels: 'release-prep,skip-changelog'

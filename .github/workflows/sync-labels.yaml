@@ -1,8 +1,5 @@
 on:
   workflow_call:
-    secrets:
-      token:
-        required: true
 
 jobs:
   labels:
@@ -13,4 +10,4 @@ jobs:
         with:
           config-file: https://raw.githubusercontent.com/jellyfin/jellyfin-meta-plugins/master/.github/plugin-repo-labels.yaml
           delete-other-labels: true
-          token: ${{ secrets.token }}
+          token: ${{ secrets.GITHUB_TOKEN }}
